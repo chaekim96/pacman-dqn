@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/readme/header-dark.png">
+  <img src="brand/readme/header-light.png" alt="Pac-Man DQN: Teaching an agent to play Ms. Pac-Man by trial and error.">
+</picture>
+
 # Class 3 Assignment: Train a Ms. Pac-Man Agent (DQN)
 
 A Deep Q-Network (DQN) trained on Atari Ms. Pac-Man using the course's ready-made notebook.
@@ -217,3 +222,7 @@ The ZIP also contains every file in `results/`. Each checkpoint stores the netwo
 my exploration/learning-rate settings, and can be loaded with `torch.load(..., weights_only=True)` for playback.
 
 This run was **not interrupted** and **did** perform learning updates (14,201).
+
+---
+
+<p align="center"><a href="https://chaekim.vercel.app"><img src="brand/readme/seal.svg" width="10" height="10" alt=""> <sub>a Chae Kim build</sub></a></p>
