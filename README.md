@@ -55,7 +55,7 @@ uv pip install --python .venv/bin/python "torch>=2.6,<3" "gymnasium==1.3.0" "ale
 1. **It only matters after warm-up.** The first 1,000 decisions are 100% random no matter what I set, so this
    number describes the agent's behavior for the other ~56,800 decisions of the run, not the start.
 2. **It decides what goes into replay memory, not how the network learns from it.** At 20%, one move in five
-   is random, so the agent keeps bumping into maze situations it would never choose on its own—a corridor it
+   is random, so the agent keeps bumping into maze situations it would never choose on its own: a corridor it
    avoids, a ghost it usually turns away from. The other 80% of its experience is its own policy, so it is
    mostly practicing what it actually does. Higher exploration would fill memory with situations the trained
    agent rarely faces; lower would let it settle into one habit and never see alternatives.
@@ -73,7 +73,7 @@ Only these three lines in section 1 were edited. Evaluation settings (5 seeds `[
 
 ## What I expected vs. what happened
 
-**Expected:** A modest improvement in mean score—maybe +100 to +200 points—because 100 episodes is
+**Expected:** A modest improvement in mean score (maybe +100 to +200 points) because 100 episodes is
 tiny by DQN standards (the original paper used millions of frames). I expected the 25-game training
 average to creep upward, the trained agent to survive longer and eat more pellets than the untrained one,
 and a lot of game-to-game noise. I expected the slightly higher learning rate to make progress visible
@@ -144,15 +144,15 @@ Source: [`results/training_summary.json`](results/training_summary.json), [`resu
 - **Observations (what it sees):** not the color screen we see, but **four consecutive grayscale
   84 × 84 game screens** stacked together. One screen is a still photo; four in a row let the network
   tell which way Ms. Pac-Man and the ghosts are moving. Every four emulator frames it takes one look.
-- **Actions (what it can do):** one of the 9 Atari joystick positions—up, down, left, right, the four
+- **Actions (what it can do):** one of the 9 Atari joystick positions: up, down, left, right, the four
   diagonals, or no-op. The network outputs one number per move: its estimate of how many future points
   that move leads to. During training it picks the highest-value move 80% of the time and a random one 20%
   of the time; during evaluation it is 95% / 5%.
-- **Rewards (how it learns):** the **change in game score** after each move—pellets, power pills, ghosts,
+- **Rewards (how it learns):** the **change in game score** after each move: pellets, power pills, ghosts,
   fruit. For the learning update the reward is clipped to −1…+1 so one big fruit bonus doesn't swamp
   everything, but every score reported here is the real, unclipped game score. The network is nudged so
   that its value for the chosen move gets closer to `reward + 0.99 × (best value of the next screen)`.
-  The agent never sees rules, maze maps, or ghost positions as numbers—only pixels and points.
+  The agent never sees rules, maze maps, or ghost positions as numbers, only pixels and points.
 
 ---
 
@@ -181,23 +181,23 @@ lucky late streak, the average should fall back. Either outcome answers the ques
 
 Untrained network (episode 0, seed 101, 350 points in the full game):
 
-![Untrained agent](results/demos/episode_0000.gif)
+![Ms. Pac-Man played by the untrained network, episode 0 on seed 101: it mostly circles one corner of the maze and scores 350 points](results/demos/episode_0000.gif)
 
-Best trained game (seed 505, 1,060 points — best of the five final evaluation games):
+Best trained game (seed 505, 1,060 points, the best of the five final evaluation games):
 
-![Best trained agent](results/demos/final_best.gif)
+![Ms. Pac-Man played by the trained network on seed 505, its best final evaluation game at 1,060 points](results/demos/final_best.gif)
 
 Intermediate demonstrations (seed 101; one game each, first 20 seconds):
 
 | Episode 25 (220) | Episode 50 (770) | Episode 75 (480) | Episode 100 (840) |
 |---|---|---|---|
-| ![ep25](results/demos/episode_0025.gif) | ![ep50](results/demos/episode_0050.gif) | ![ep75](results/demos/episode_0075.gif) | ![ep100](results/demos/episode_0100.gif) |
+| ![Ms. Pac-Man after 25 training episodes, seed 101, first 20 seconds of a 220-point game](results/demos/episode_0025.gif) | ![Ms. Pac-Man after 50 training episodes, seed 101, first 20 seconds of a 770-point game](results/demos/episode_0050.gif) | ![Ms. Pac-Man after 75 training episodes, seed 101, first 20 seconds of a 480-point game](results/demos/episode_0075.gif) | ![Ms. Pac-Man after 100 training episodes, seed 101, first 20 seconds of an 840-point game](results/demos/episode_0100.gif) |
 
 ### Training plot
 
 Raw training score with 25-game average, mean update loss per episode, and training exploration (100% during warm-up, then constant 20%):
 
-![Training dashboard](results/training_dashboard.png)
+![Training dashboard: raw score per episode with a 25-game average, mean update loss per episode, and training exploration at 100% during warm-up, then a constant 20%](results/training_dashboard.png)
 
 ### Files
 
